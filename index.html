@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Maps - Ma position</title>
+</head>
+<body>
+  <h2>📍 Recherche de ta position...</h2>
+  <p id="message">Autorise la géolocalisation pour continuer.</p>
+
+  <script>
+    if (!navigator.geolocation) {
+      document.getElementById("message").textContent =
+        "Ton navigateur ne supporte pas la géolocalisation.";
+    } else {
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          const latitude = position.coords.latitude;
+          const longitude = position.coords.longitude;
+
+          document.getElementById("message").textContent =
+            "Position trouvée ! Ouverture de Google Maps...";
+
+          window.location.href =
+            "https://www.google.com/maps/search/?api=1&query="
+            + latitude + "," + longitude;
+        },
+        function(error) {
+          document.getElementById("message").textContent =
+            "Position inaccessible. Autorise la localisation dans ton navigateur.";
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 20000
+        }
+      );
+    }
+  </script>
+</body>
+</html>
